@@ -3,15 +3,12 @@ Feature: Masquerade as another user
   I want to switch to another user account and back
   So that I can troubleshoot what a given user sees without their password
 
-  Background:
-    Given I am a logged in user with the "Webmaster" user
-     And I add testing users
-
   Scenario: The modules page lists Masquerade as installed
-    When I navigate to "/admin/modules"
-    Then I should see "Masquerade"
+    Given I am a logged in user with the "Webmaster" user
+    Then the "masquerade" module should be installed
 
   Scenario: Admin sees a Masquerade link on a user profile
+    Given I am a logged in user with the "Webmaster" user
     When I navigate to "/user/2"
     Then I should see "Masquerade"
 

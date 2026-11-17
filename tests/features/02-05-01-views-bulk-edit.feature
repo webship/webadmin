@@ -7,10 +7,8 @@ Feature: Views Bulk Edit module is enabled and registered
     Given I am a logged in user with the "Webmaster" user
 
   Scenario: The modules page lists Views Bulk Edit as installed
-    When I navigate to "/admin/modules"
-    Then I should see "Views Bulk Edit"
+    Then the "views_bulk_edit" module should be installed
 
   Scenario: The Views Bulk Edit permission is exposed for role configuration
-    When I navigate to "/admin/people/permissions/module/views_bulk_edit"
-    Then I should not see "Page not found"
+    Then I should be allowed access to "/admin/people/permissions/module/views_bulk_edit"
      And I should see "Allow bulk edit of entities"

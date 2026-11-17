@@ -7,16 +7,15 @@ Feature: Web Admin bundled modules are enabled
     Given I am a logged in user with the "Webmaster" user
 
   Scenario: Modules report page lists Web Admin and its tools as enabled
-    When I navigate to "/admin/modules"
-    Then I should see "Web Admin"
-     And I should see "Masquerade"
-     And I should see "Views Bulk Operations"
-     And I should see "Views Bulk Edit"
-     And I should see "Content Moderation"
-     And I should see "Workflows"
-     And I should see "Coffee"
-     And I should see "Project Browser"
-     And I should see "Automatic Updates"
-     And I should see "Tagify"
-     And I should see "View Password"
-     And I should see "Drupical"
+    Then the "webadmin" module should be installed
+     And the "masquerade" module should be installed
+     And the "views_bulk_operations" module should be installed
+     And the "views_bulk_edit" module should be installed
+     And the "content_moderation" module should be installed
+     And the "workflows" module should be installed
+     And the "coffee" module should be installed
+     And the "project_browser" module should be installed
+     And the "automatic_updates" module should be installed
+     And the "tagify" module should be installed
+     And the "view_password" module should be installed
+     And the "drupical" module should be installed

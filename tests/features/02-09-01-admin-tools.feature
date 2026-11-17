@@ -11,8 +11,7 @@ Feature: Administration tools of the Web Admin recipe
      And the response body of "/admin/coffee/get-data" should contain "People"
 
   Scenario: Admin can open the Coffee settings
-    When I navigate to "/admin/config/user-interface/coffee"
-    Then I should not see "Access denied"
+    Then I should be allowed access to "/admin/config/user-interface/coffee"
      And I should see the button "Save configuration"
 
   Scenario: Admin can open the Project Browser

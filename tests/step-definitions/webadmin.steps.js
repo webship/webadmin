@@ -146,9 +146,14 @@ async function importSimpleConfig(world, name, yaml) {
   const base = world.parameters.launchUrl;
   await world.context.clearCookies();
   await world.page.goto(`${base}/user/login`);
-  await world.page.locator('#edit-name').fill(username);
-  await world.page.locator('#edit-pass').fill(password);
-  await world.page.locator('input[value="Log in"]').click();
+  await world.page.locator('form.user-login-form [name="name"]').fill(username);
+  await world.page.locator('form.user-login-form [name="pass"]').fill(password);
+  // A login form with a time limit (Honeypot) refuses a quick submit.
+  const loginWait = Number(world.parameters.loginWait) || 0;
+  if (loginWait > 0) {
+    await world.page.waitForTimeout(loginWait);
+  }
+  await world.page.locator('form.user-login-form [type="submit"]').click();
   await world.page.waitForLoadState('networkidle');
   await world.page.goto(
     `${base}/admin/config/development/configuration/single/import`,
