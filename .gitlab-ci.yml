@@ -135,24 +135,25 @@ stylelint:
     # Standard gives the Content editor role, Views UI and the blocks the
     # scenarios use. It also installs the Navigation module, which Web Admin
     # does not use: uninstall it, so the suite checks Web Admin without it.
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT site:install standard
-        --db-url=$SIMPLETEST_DB
-        --account-name="$DRUPAL_ADMIN_USER"
-        --account-mail="$DRUPAL_ADMIN_MAIL"
-        --account-pass="$DRUPAL_ADMIN_PASS"
-        --site-name="Web Admin Test"
-        -y
-    - if $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT pm:list --status=enabled --field=name | grep -qx navigation; then
-        $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT pm:uninstall navigation -y;
+    # Drush 15 gives its commands to Drupal's `dr`; take it whatever Drush the build resolved.
+    - composer --working-dir=$CI_PROJECT_DIR require --dev --update-with-all-dependencies --no-interaction --no-progress "drush/drush:^15@RC"
+    # `dr install` prints the password of the first account: keep it out of the log.
+    - set -o pipefail && php $CI_PROJECT_DIR/vendor/bin/dr install standard --site-name="Web Admin Test" --password="$DRUPAL_ADMIN_PASS" -n | grep -v "^Password:"
+    # `dr install` names the first account admin; give it the suite's name.
+    - php $CI_PROJECT_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername(getenv("DRUPAL_ADMIN_USER")); $u->setEmail(getenv("DRUPAL_ADMIN_MAIL")); $u->save();'
+    - if php $CI_PROJECT_DIR/vendor/bin/dr pm:list --status=enabled --field=name | grep -qx navigation; then
+        php $CI_PROJECT_DIR/vendor/bin/dr ex:uninstall navigation -y;
       fi
     # ── Module install ──────────────────────────────────────────────────────
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT en webadmin -y
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT cache:rebuild
+    - php $CI_PROJECT_DIR/vendor/bin/dr ex:install webadmin -n
+    - php $CI_PROJECT_DIR/vendor/bin/dr cache:rebuild
     # ── Test accounts (cucumber.js worldParameters.users) ───────────────────
     # The suite never creates or deletes an account: the site build does.
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:create "$DRUPAL_EDITOR_USER" --mail="$DRUPAL_EDITOR_MAIL" --password="$DRUPAL_EDITOR_PASS"
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:role:add content_editor "$DRUPAL_EDITOR_USER"
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:create "$DRUPAL_AUTHENTICATED_USER" --mail="$DRUPAL_AUTHENTICATED_MAIL" --password="$DRUPAL_AUTHENTICATED_PASS"
+    - php $CI_PROJECT_DIR/vendor/bin/dr user:create "$DRUPAL_EDITOR_USER" --mail="$DRUPAL_EDITOR_MAIL" --password="$DRUPAL_EDITOR_PASS"
+    - php $CI_PROJECT_DIR/vendor/bin/dr user:role:add content_editor "$DRUPAL_EDITOR_USER"
+    - php $CI_PROJECT_DIR/vendor/bin/dr user:create "$DRUPAL_AUTHENTICATED_USER" --mail="$DRUPAL_AUTHENTICATED_MAIL" --password="$DRUPAL_AUTHENTICATED_PASS"
+    # `dr install` builds a SQLite site: Apache must own its database file.
+    - chown -R www-data:www-data $CI_PROJECT_DIR/$_WEB_ROOT/sites
     # ── Node.js 24 ──────────────────────────────────────────────────────────
     - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
     - apt-get install -y nodejs
@@ -191,3 +192,9 @@ webship-js-test:
 composer (next major):
   variables:
     _LENIENT_ALLOW_LIST: 'ai,ai_agents,ai_assistant_api,ai_chatbot,ai_content_suggestions,ai_image_alt_text,ai_logging,ai_penpot,ai_playwright,ai_provider_anthropic,ai_provider_huggingface,ai_provider_ollama,ai_provider_openai,ai_provider_xai,ai_translate,antibot,autocomplete_deluxe,automatic_updates,better_exposed_filters,captcha,coffee,config_filter,config_ignore,config_import_single,config_rewrite,config_split,config_update,config_update_ui,consumers,crop,ctools,dashboards,display_builder,display_builder_entity_view,display_builder_page_layout,display_builder_ui,display_builder_views,drupical,easy_breadcrumb,easy_encryption,editor_advanced_link,embed,entity_embed,field_group,field_validation,flood_control,focal_point,friendlycaptcha,gemini_provider,google_analytics,google_tag,honeypot,inline_entity_form,jsonapi_extras,key,klaro,login_emailusername,manage_display,media_directories_editor,media_directories_ui,media_remote_audio,media_remote_image,metatag,openapi,openapi_jsonapi,openapi_rest,openapi_ui,openapi_ui_swagger,pathauto,recaptcha_v3,redirect,restui,sam,schema_metatag,schemata,schemata_json_schema,seckit,security_review,shield,simple_oauth,smart_trim,tagify,token,token_filter,tracker,user_redirect,view_password,views_bulk_edit,views_bulk_operations,webform,xmlsitemap,yoast_seo'
+
+# Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from
+# 11.5 they fail it. Keep the earlier behaviour.
+phpunit:
+  variables:
+    _PHPUNIT_EXTRA: "--suppress-deprecations"
