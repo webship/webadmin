@@ -141,11 +141,11 @@ stylelint:
     - set -o pipefail && php $CI_PROJECT_DIR/vendor/bin/dr install standard --site-name="Web Admin Test" --password="$DRUPAL_ADMIN_PASS" -n | grep -v "^Password:"
     # `dr install` names the first account admin; give it the suite's name.
     - php $CI_PROJECT_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername(getenv("DRUPAL_ADMIN_USER")); $u->setEmail(getenv("DRUPAL_ADMIN_MAIL")); $u->save();'
-    - if php $CI_PROJECT_DIR/vendor/bin/dr pm:list --status=enabled --field=name | grep -qx navigation; then
+    - if php $CI_PROJECT_DIR/vendor/bin/dr php:eval 'foreach (array_keys(\Drupal::moduleHandler()->getModuleList()) as $n) { echo $n, PHP_EOL; }' | grep -qx navigation; then
         php $CI_PROJECT_DIR/vendor/bin/dr ex:uninstall navigation -y;
       fi
     # ── Module install ──────────────────────────────────────────────────────
-    - php $CI_PROJECT_DIR/vendor/bin/dr ex:install webadmin -n
+    - php $CI_PROJECT_DIR/vendor/bin/dr ex:install webadmin --yes
     - php $CI_PROJECT_DIR/vendor/bin/dr cache:rebuild
     # ── Test accounts (cucumber.js worldParameters.users) ───────────────────
     # The suite never creates or deletes an account: the site build does.
