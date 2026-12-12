@@ -49,3 +49,7 @@ Web Admin does not install Layout Builder, Navigation or a dashboard module. The
 dashboards come from the [Web Dashboard](https://www.drupal.org/project/webdash)
 recipe, built with Display Builder on the
 [Web Dashboard](https://www.drupal.org/project/webdashboard) module.
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
