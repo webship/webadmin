@@ -1,0 +1,18 @@
+diff --git a/src/Service/ViewsBulkOperationsActionProcessor.php b/src/Service/ViewsBulkOperationsActionProcessor.php
+index 13970ef..1d923cb 100644
+--- a/src/Service/ViewsBulkOperationsActionProcessor.php
++++ b/src/Service/ViewsBulkOperationsActionProcessor.php
+@@ -66,11 +66,11 @@ class ViewsBulkOperationsActionProcessor implements ViewsBulkOperationsActionPro
+   public function __construct(
+     protected readonly ViewsBulkOperationsViewDataInterface $viewDataService,
+     protected readonly ViewsBulkOperationsActionManager $actionManager,
+-    #[Autowire(service: AccountProxyInterface::class, lazy: true)]
++    #[Autowire(service: AccountProxyInterface::class)]
+     protected readonly AccountProxyInterface $currentUser,
+     #[AutowireCallable(service: ModuleHandlerInterface::class, method: 'invokeAll')]
+     private readonly \Closure $invokeAll,
+-    #[AutowireCallable(service: EntityTypeManagerInterface::class, method: 'getDefinition', lazy: TRUE)]
++    #[AutowireCallable(service: EntityTypeManagerInterface::class, method: 'getDefinition')]
+     private readonly \Closure $getEntityTypeDefinition,
+     #[Autowire(service: 'plugin.manager.views.style')]
+     protected readonly ViewsPluginManager $stylePluginManager,
