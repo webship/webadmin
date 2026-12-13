@@ -28,6 +28,8 @@ composer:
   variables:
     # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
     _LENIENT_ALLOW_LIST: "coffee,drupical,sam,tagify,views_bulk_operations,views_bulk_edit,automatic_updates"
+    # The Drupal 12 info patches of webship/patches for those modules (see .gitlab-ci/).
+    _COMPOSER_PATCHES_FILE: "patches-drupal-12.json"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: 0
 
 .composer-base:
