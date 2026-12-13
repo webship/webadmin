@@ -7,11 +7,15 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
-  # Also test with the next major Drupal version and the newest PHP.
-  OPT_IN_TEST_NEXT_MAJOR: 1
+  # Drupal 12 is the only line: no previous major or minor, no next major yet; the newest PHP too.
+  OPT_IN_TEST_PREVIOUS_MAJOR: 0
+  OPT_IN_TEST_PREVIOUS_MINOR: 0
+  OPT_IN_TEST_NEXT_MAJOR: 0
   OPT_IN_TEST_MAX_PHP: 1
-  # For now, build and test with Drupal 11.4 and PHP 8.5.
-  DRUPAL_CORE: "11.4.x-dev"
+  # Build and test with Drupal 12 and PHP 8.5: the project requires Drupal ^12.
+  DRUPAL_CORE: "^12"
+  # The CI templates give the composer job their stable core (11.5); _TARGET_CORE wins.
+  _TARGET_CORE: "^12"
   _TARGET_PHP: "8.5"
   COMPOSER_FLAGS: "--no-strict-lock"
   COMPOSER_MEMORY_LIMIT: "-1"
@@ -22,6 +26,8 @@ variables:
 # Override the default composer job to use development versions
 composer:
   variables:
+    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
+    _LENIENT_ALLOW_LIST: "coffee,drupical,sam,tagify,views_bulk_operations,views_bulk_edit,automatic_updates"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: 0
 
 .composer-base:
