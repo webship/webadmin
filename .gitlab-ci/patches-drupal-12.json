@@ -14,10 +14,9 @@
       "Drupal 12 compatibility (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/tagify--2026-10-04--d12--info-yml.patch"
     },
     "drupal/views_bulk_operations": {
-      "Issue #3617756: missing return type declaration for getSubscribedEvents()": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-01--3617756--mr-168.patch",
       "Drupal 12 compatibility (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--info-yml.patch",
-      "Drupal 12: method signatures changed in core and Symfony 8": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--signatures.patch",
-      "Drupal 12: config schema constraints as keyed options": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--config-schema.patch"
+      "Drupal 12: config schema constraints as keyed options": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--config-schema.patch",
+      "Drupal 12: ExecutableInterface::execute(?object) signatures and no lazy autowiring (Drupal's container dumper cannot dump Symfony 8 lazy proxy arguments), for 4.4.10": ".gitlab-ci/views_bulk_operations-drupal-12.patch"
     },
     "drupal/views_bulk_edit": {
       "Issue #3544584: Change default Change method to Replace the current value when configuring Modify field values action": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_edit--2025-09-03--3544584--mr-44.patch",
