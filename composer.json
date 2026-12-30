@@ -40,5 +40,24 @@
     "drupal/views_bulk_edit": "~3.0",
     "drupal/masquerade": "~2.0",
     "drupal/uikit_admin": "~4.0"
+  },
+  "require-dev": {
+    "cweagans/composer-patches": "^2",
+    "webship/patches": "~12.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true,
+      "oomphinc/composer-installers-extender": false,
+      "webship/patches": true
+    }
+  },
+  "extra": {
+    "composer-patches": {
+      "allowed-dependency-patches": [
+        "webship/patches",
+        "webship/drupal-patches"
+      ]
+    }
   }
 }
